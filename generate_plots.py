@@ -42,3 +42,34 @@ def generate_data(seed):
     timestamps = rng.uniform(low=0, high=10, size=200)
 
     return sensor_a, sensor_b, timestamps
+
+
+def plot_scatter(sensor_a, sensor_b, timestamps, ax):
+    """Create a scatter plot of sensor temperatures vs time.
+
+    Plots temperature readings from two sensors over time on the provided
+    Axes object. Sensor A points are colored blue and Sensor B points are
+    colored orange with transparency for visibility.
+
+    Parameters
+    ----------
+    sensor_a : ndarray, shape (200,)
+        Temperature readings from Sensor A in Celsius.
+    sensor_b : ndarray, shape (200,)
+        Temperature readings from Sensor B in Celsius.
+    timestamps : ndarray, shape (200,)
+        Time values in seconds.
+    ax : matplotlib.axes.Axes
+        Axes object to plot on. Modified in place.
+
+    Returns
+    -------
+    None
+    """
+    ax.scatter(timestamps, sensor_a, color='blue', alpha=0.6, label='Sensor A', s=40)
+    ax.scatter(timestamps, sensor_b, color='orange', alpha=0.6, label='Sensor B', s=40)
+    ax.set_xlabel('Time (seconds)')
+    ax.set_ylabel('Temperature (°C)')
+    ax.set_title('Sensor Temperature Readings Over Time')
+    ax.legend()
+    ax.grid(True, alpha=0.3)
