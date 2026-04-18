@@ -73,3 +73,62 @@ def plot_scatter(sensor_a, sensor_b, timestamps, ax):
     ax.set_title('Sensor Temperature Readings Over Time')
     ax.legend()
     ax.grid(True, alpha=0.3)
+
+def plot_histogram(sensor_a, sensor_b, ax):
+    """Create an overlaid histogram of sensor temperature distributions.
+
+    Draws histograms of temperature readings from two sensors on the provided
+    Axes object. Both histograms are displayed with transparency for visibility,
+    and vertical dashed lines indicate the mean values for each sensor.
+
+    Parameters
+    ----------
+    sensor_a : ndarray, shape (200,)
+        Temperature readings from Sensor A in Celsius.
+    sensor_b : ndarray, shape (200,)
+        Temperature readings from Sensor B in Celsius.
+    ax : matplotlib.axes.Axes
+        Axes object to plot on. Modified in place.
+
+    Returns
+    -------
+    None
+    """
+    ax.hist(sensor_a, bins=30, alpha=0.5, label='Sensor A')
+    ax.hist(sensor_b, bins=30, alpha=0.5, label='Sensor B')
+    ax.axvline(np.mean(sensor_a), color='blue', linestyle='--', linewidth=2)
+    ax.axvline(np.mean(sensor_b), color='orange', linestyle='--', linewidth=2)
+    ax.set_xlabel('Temperature (°C)')
+    ax.set_ylabel('Frequency')
+    ax.set_title('Distribution of Sensor Temperature Readings')
+    ax.legend()
+
+
+def plot_boxplot(sensor_a, sensor_b, ax):
+    """Create a side-by-side box plot comparing sensor temperature distributions.
+
+    Plots temperature data from two sensors as side-by-side box plots on the
+    provided Axes object. A horizontal dashed line indicates the overall mean
+    temperature across both sensors combined.
+
+    Parameters
+    ----------
+    sensor_a : ndarray, shape (200,)
+        Temperature readings from Sensor A in Celsius.
+    sensor_b : ndarray, shape (200,)
+        Temperature readings from Sensor B in Celsius.
+    ax : matplotlib.axes.Axes
+        Axes object to plot on. Modified in place.
+
+    Returns
+    -------
+    None
+    """
+    ax.boxplot([sensor_a, sensor_b], labels=['Sensor A', 'Sensor B'])
+    overall_mean = np.concatenate([sensor_a, sensor_b]).mean()
+    ax.axhline(overall_mean, color='red', linestyle='--', linewidth=2,
+               label=f'Overall Mean: {overall_mean:.2f}°C')
+    ax.set_ylabel('Temperature (deg C)')
+    ax.set_title('Temperature Distribution Comparison')
+    ax.legend()
+    ax.grid(True, alpha=0.3, axis='y')
