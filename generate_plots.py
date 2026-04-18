@@ -138,8 +138,8 @@ def main():
     """Generate sensor data and save publication-quality visualizations.
 
     Generates synthetic temperature sensor data, creates a figure with three
-    subplots (scatter, histogram, and box plot), and saves the result as a
-    PNG image file.
+    subplots (scatter, histogram, and box plot) arranged in a 2x2 grid, and
+    saves the result as a PNG image file.
 
     Returns
     -------
@@ -147,11 +147,11 @@ def main():
     """
     sensor_a, sensor_b, timestamps = generate_data(seed=4642)
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    fig, axes = plt.subplots(2, 2, figsize=(12, 10))
 
-    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
-    plot_histogram(sensor_a, sensor_b, axes[1])
-    plot_boxplot(sensor_a, sensor_b, axes[2])
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0, 0])
+    plot_histogram(sensor_a, sensor_b, axes[0, 1])
+    plot_boxplot(sensor_a, sensor_b, axes[1, 0])
 
     plt.tight_layout()
     plt.savefig('sensor_analysis.png', dpi=150, bbox_inches='tight')
