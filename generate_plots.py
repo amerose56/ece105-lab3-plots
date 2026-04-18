@@ -133,8 +133,6 @@ def plot_boxplot(sensor_a, sensor_b, ax):
     ax.legend()
     ax.grid(True, alpha=0.3, axis='y')
 
-     ax.grid(True, alpha=0.3, axis='y')
-
 
 def main():
     """Generate sensor data and save publication-quality visualizations.
