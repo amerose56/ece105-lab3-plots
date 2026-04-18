@@ -132,3 +132,33 @@ def plot_boxplot(sensor_a, sensor_b, ax):
     ax.set_title('Temperature Distribution Comparison')
     ax.legend()
     ax.grid(True, alpha=0.3, axis='y')
+
+     ax.grid(True, alpha=0.3, axis='y')
+
+
+def main():
+    """Generate sensor data and save publication-quality visualizations.
+
+    Generates synthetic temperature sensor data, creates a figure with three
+    subplots (scatter, histogram, and box plot), and saves the result as a
+    PNG image file.
+
+    Returns
+    -------
+    None
+    """
+    sensor_a, sensor_b, timestamps = generate_data(seed=4642)
+
+    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+
+    plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
+    plot_histogram(sensor_a, sensor_b, axes[1])
+    plot_boxplot(sensor_a, sensor_b, axes[2])
+
+    plt.tight_layout()
+    plt.savefig('sensor_analysis.png', dpi=150, bbox_inches='tight')
+    print("Saved sensor_analysis.png")
+
+
+if __name__ == '__main__':
+    main()
